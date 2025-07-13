@@ -74,34 +74,63 @@ public static class Helpers
 
     public static int[,] MirrorExpand(this int[,] original)
     {
-        int h = original.GetLength(0);
-        int w = original.GetLength(1);
+        int height = original.GetLength(0);
+        int width = original.GetLength(1);
 
-        int[,] result = new int[2 * h, 2 * w];
+        int[,] result = new int[2 * height, 2 * width];
 
-        for (int i = 0; i < h; i++)
+        for (int r = 0; r < height; r++)
         {
-            for (int j = 0; j < w; j++)
+            for (int c = 0; c < width; c++)
             {
-                int val = original[i, j];
+                int val = original[r, c];
 
                 // Top-left: original
-                result[i, j] = val;
+                result[r, c] = val;
 
                 // Top-right: horizontal mirror
-                result[i, 2 * w - 1 - j] = val;
+                result[r, 2 * width - 1 - c] = val;
 
                 // Bottom-left: vertical mirror
-                result[2 * h - 1 - i, j] = val;
+                result[2 * height - 1 - r, c] = val;
 
                 // Bottom-right: both mirrors
-                result[2 * h - 1 - i, 2 * w - 1 - j] = val;
+                result[2 * height - 1 - r, 2 * width - 1 - c] = val;
             }
         }
 
         return result;
     }
 
+    public static int[,] DuplicateExpand(this int[,] original)
+    {
+        int height = original.GetLength(0);
+        int width = original.GetLength(1);
+
+        int[,] result = new int[2 * height, 2 * width];
+
+        for (int r = 0; r < height; r++)
+        {
+            for (int c = 0; c < width; c++)
+            {
+                int val = original[r, c];
+
+                // Top-lef
+                result[r, c] = val;
+
+                // Top-right
+                result[r, c + width] = val;
+
+                // Bottom-left
+                result[r + height, c] = val;
+
+                // Bottom-right
+                result[r + height, c + width] = val;
+            }
+        }
+
+        return result;
+    }
 
     public static T TrackExecutionTime<T>(string captureGroup, Func<T> func, out TimeSpan elapsed)
     {

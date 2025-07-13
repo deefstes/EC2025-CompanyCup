@@ -136,7 +136,8 @@ public class Zoo
 
     public void DoubleQuadrupleThatThang()
     {
-        _grid = _grid.MirrorExpand().MirrorExpand();
+        //_grid = _grid.MirrorExpand().MirrorExpand();
+        _grid = _grid.DuplicateExpand().DuplicateExpand();
         _size = 4 * _size;
     }
 
