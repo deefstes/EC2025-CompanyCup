@@ -57,9 +57,10 @@ public class Zoo
             nextCol = lastPlacedResource is null
                 ? 0
                 : lastPlacedResource.Col + lastPlacedResource.Width;
-            nextRow = lastPlacedResource is null
-                ? _size - 1
-                : lastPlacedResource.Row + lastPlacedResource.Height;
+            //nextRow = lastPlacedResource is null
+            //    ? _size - 1
+            //    : lastPlacedResource.Row + lastPlacedResource.Height;
+            nextRow = _size - 1;
 
             if (nextCol >= _size)
             {
@@ -108,7 +109,8 @@ public class Zoo
             }
         }
 
-        Console.WriteLine($"Solved zoo in {stopWatch.Elapsed}");
+        Console.WriteLine($"Solved {_size}x{_size} zoo in {stopWatch.Elapsed}");
+        Console.WriteLine($"Placed {_placedResources.Count}");
     }
 
     public string ToJsonString(bool custom)
@@ -321,5 +323,7 @@ public class Zoo
                 Height = resource.Orientations[orientation].Height,
                 Index = _placedResources.Count,
             });
+
+        Console.WriteLine($"{DateTime.Now.ToString("HH:mm:ss.fff")}: Placed resource {resource.ResourceId} at [{row},{col}]");
     }
 }
