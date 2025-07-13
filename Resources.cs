@@ -82,4 +82,6 @@ public class PlacedResource
     public required int Width;
     public required int Height;
     public int Index;
+
+    public int[,] Grid => Resource.GridForOrientation(Orientation);
 }
